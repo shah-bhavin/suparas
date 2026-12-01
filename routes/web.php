@@ -10,3 +10,5 @@ Route::get('/products', [StorefrontPageController::class, 'catalogue'])->name('p
 Route::get('/categories/{slug}', [StorefrontPageController::class, 'catalogue'])->name('categories.show');
 Route::get('/search', [StorefrontPageController::class, 'catalogue'])->name('search');
 Route::get('/products/{slug}', [StorefrontPageController::class, 'productDetail'])->name('products.show');
+Route::view('/bulk-order', 'storefront.bulk-order', ['title' => 'Bulk Order | SUPARAS'])->name('bulk-order');
+Route::view('/dealer/register', 'storefront.dealer-register', ['title' => 'Dealer Registration | SUPARAS'])->name('dealer.register');
