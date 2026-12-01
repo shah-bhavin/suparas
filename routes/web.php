@@ -12,3 +12,4 @@ Route::get('/search', [StorefrontPageController::class, 'catalogue'])->name('sea
 Route::get('/products/{slug}', [StorefrontPageController::class, 'productDetail'])->name('products.show');
 Route::view('/bulk-order', 'storefront.bulk-order', ['title' => 'Bulk Order | SUPARAS'])->name('bulk-order');
 Route::view('/dealer/register', 'storefront.dealer-register', ['title' => 'Dealer Registration | SUPARAS'])->name('dealer.register');
+Route::view('/checkout', 'storefront.checkout', ['title' => 'Checkout | SUPARAS'])->name('checkout');
