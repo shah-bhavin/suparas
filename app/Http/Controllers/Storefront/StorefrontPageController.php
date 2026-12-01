@@ -41,16 +41,20 @@ class StorefrontPageController extends Controller
         ]);
     }
 
-    public function catalogue(Request $request, ?string $categorySlug = null): View
+    public function catalogue(Request $request, ?string $slug = null): View
     {
+        $activeCategory = $slug
+            ? Category::query()->where('slug', $slug)->where('is_active', true)->first()
+            : null;
+
         $query = ProductVariant::query()
             ->with(['product.category', 'product.brand'])
             ->where('is_active', true)
-            ->whereHas('product', function ($q) use ($request, $categorySlug) {
+            ->whereHas('product', function ($q) use ($request, $slug) {
                 $q->where('is_active', true);
 
-                if ($categorySlug) {
-                    $q->whereHas('category', fn ($cq) => $cq->where('slug', $categorySlug));
+                if ($slug) {
+                    $q->whereHas('category', fn ($cq) => $cq->where('slug', $slug));
                 }
 
                 if ($request->filled('q')) {
@@ -68,11 +72,12 @@ class StorefrontPageController extends Controller
         $brands = Brand::query()->where('is_active', true)->orderBy('name')->get();
 
         return view('storefront.catalogue', [
-            'title' => 'Products | SUPARAS',
+            'title' => ($activeCategory ? $activeCategory->name : 'Products') . ' | SUPARAS',
             'variants' => $variants,
             'categories' => $categories,
             'brands' => $brands,
-            'activeCategorySlug' => $categorySlug,
+            'activeCategory' => $activeCategory,
+            'activeCategorySlug' => $slug,
         ]);
     }
 }
