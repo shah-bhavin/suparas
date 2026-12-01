@@ -1,7 +1,12 @@
 <?php
 
+//use App\Http\Controllers\Storefront\HomeController;
+use App\Http\Controllers\Storefront\StorefrontPageController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+//Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/', [StorefrontPageController::class, 'home'])->name('home');
+Route::get('/products', [StorefrontPageController::class, 'catalogue'])->name('products.index');
+Route::get('/categories/{slug}', [StorefrontPageController::class, 'catalogue'])->name('categories.show');
+Route::get('/search', [StorefrontPageController::class, 'catalogue'])->name('search');
+Route::get('/products/{slug}', [StorefrontPageController::class, 'productDetail'])->name('products.show');
