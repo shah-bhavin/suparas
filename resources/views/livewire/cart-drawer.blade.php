@@ -1,57 +1,89 @@
 <div>
+    <!-- Trigger Button -->
     <button
         type="button"
-        wire:click="toggle(true)"
-        class="flex items-center gap-2 border border-gray-300 rounded-md px-3 py-2 hover:bg-gray-50 bg-white"
+        wire:click="open"
+        class="inline-flex items-center gap-2 rounded-lg bg-[#1A1A1A] hover:bg-gray-800 text-white text-xs font-semibold px-3.5 py-2"
     >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
-        </svg>
-        <span class="text-sm font-medium">Cart</span>
-        <span class="bg-primary text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
-            {{ $this->totalCount }}
+        <span>Cart</span>
+        <span class="rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-white">
+            {{ $totalQty }}
         </span>
     </button>
 
     @if($isOpen)
-        <div class="fixed inset-0 bg-black/40 z-50" wire:click="toggle(false)"></div>
-
-        <aside class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl flex flex-col">
-            <div class="flex items-center justify-between p-4 border-b">
-                <h3 class="font-bold text-lg">Your Cart</h3>
-                <button type="button" wire:click="toggle(false)" class="p-2 hover:bg-gray-100 rounded text-sm">✕</button>
-            </div>
-
-            <div class="flex-1 overflow-y-auto p-4 divide-y">
-                @forelse($items as $item)
-                    <div class="py-3 flex items-center justify-between gap-3">
-                        <div>
-                            <p class="font-medium text-sm text-gray-900">{{ $item['name'] }}</p>
-                            <p class="text-xs text-gray-500">SKU: {{ $item['sku'] }} • ₹{{ number_format($item['price'], 2) }}</p>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button type="button" wire:click="decrementQty('{{ $item['sku'] }}')" class="w-7 h-7 border rounded text-xs font-bold">-</button>
-                            <span class="text-xs font-semibold w-5 text-center">{{ $item['qty'] }}</span>
-                            <button type="button" wire:click="incrementQty('{{ $item['sku'] }}')" class="w-7 h-7 border rounded text-xs font-bold">+</button>
-                        </div>
+        <div class="fixed inset-0 z-50 flex justify-end bg-black/40">
+            <div class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col justify-between p-5 overflow-y-auto">
+                <div>
+                    <div class="flex items-center justify-between pb-4 border-b border-stone-200">
+                        <h2 class="text-base font-extrabold text-gray-900">Your Cart ({{ $totalQty }})</h2>
+                        <button type="button" wire:click="close" class="text-xs font-bold text-stone-500 hover:text-gray-900">
+                            Close ✕
+                        </button>
                     </div>
-                @empty
-                    <div class="py-16 text-center text-gray-400 text-sm">Cart is empty</div>
-                @endforelse
-            </div>
 
-            <div class="border-t p-4 space-y-3 bg-white">
-                <div class="flex justify-between font-bold text-lg">
-                    <span>Subtotal</span>
-                    <span>₹{{ number_format($this->subtotal, 2) }}</span>
+                    <div class="mt-4 space-y-3 divide-y divide-stone-100">
+                        @forelse($items as $item)
+                            <div class="pt-3 first:pt-0 flex items-start justify-between gap-3 text-xs">
+                                <div class="space-y-1">
+                                    <p class="font-bold text-gray-900">{{ $item['name'] }}</p>
+                                    <p class="font-mono text-[11px] text-stone-500">
+                                        {{ $item['sku'] }} • ₹{{ number_format((float) $item['unit_price'], 2) }} ({{ strtoupper($item['pricing_mode']) }})
+                                    </p>
+                                    @unless($item['moq_met'])
+                                        <p class="text-[11px] text-amber-700 font-semibold">MOQ required: {{ $item['moq'] }}</p>
+                                    @endunless
+
+                                    <div class="flex items-center gap-2 pt-1">
+                                        <button
+                                            type="button"
+                                            wire:click="updateQty('{{ $item['cart_key'] }}', -1)"
+                                            class="h-6 w-6 rounded border border-stone-300 font-bold hover:bg-stone-100"
+                                        >-</button>
+                                        <span class="font-bold px-1">{{ $item['qty'] }}</span>
+                                        <button
+                                            type="button"
+                                            wire:click="updateQty('{{ $item['cart_key'] }}', 1)"
+                                            class="h-6 w-6 rounded border border-stone-300 font-bold hover:bg-stone-100"
+                                        >+</button>
+                                        <button
+                                            type="button"
+                                            wire:click="removeItem('{{ $item['cart_key'] }}')"
+                                            class="ml-2 text-red-600 hover:underline font-semibold"
+                                        >Remove</button>
+                                    </div>
+                                </div>
+
+                                <strong class="text-gray-900">₹{{ number_format((float) $item['line_total'], 2) }}</strong>
+                            </div>
+                        @empty
+                            <p class="py-10 text-center text-xs text-stone-500">Your cart is currently empty.</p>
+                        @endforelse
+                    </div>
                 </div>
-                <a href="{{ url('/checkout') }}" class="block w-full bg-primary hover:bg-primary-dark text-white font-semibold text-center py-3 rounded text-sm">
-                    Proceed to Checkout
-                </a>
-                <p class="text-xs text-center text-gray-500">
-                    Prices, MOQ, stock &amp; delivery charges are verified server-side.
-                </p>
+
+                <div class="pt-4 border-t border-stone-200 space-y-3">
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="font-semibold text-stone-600">Subtotal</span>
+                        <strong class="text-base font-extrabold text-gray-900">₹{{ number_format($subtotal, 2) }}</strong>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <a
+                            href="{{ route('bulk-order') }}"
+                            class="text-center rounded-lg border border-stone-300 hover:bg-stone-50 text-gray-900 text-xs font-semibold py-2.5"
+                        >
+                            Bulk / CSV
+                        </a>
+                        <a
+                            href="{{ route('checkout') }}"
+                            class="text-center rounded-lg bg-primary hover:bg-primary-dark text-white text-xs font-semibold py-2.5"
+                        >
+                            Proceed to Checkout
+                        </a>
+                    </div>
+                </div>
             </div>
-        </aside>
+        </div>
     @endif
 </div>

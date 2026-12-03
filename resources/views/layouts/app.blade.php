@@ -40,9 +40,9 @@
         <div class="max-w-[1400px] mx-auto flex justify-between items-center gap-4">
             <div class="hidden sm:block">SUPARAS • RETAIL (B2C) &amp; APPROVED DEALER (B2B) • INR (₹)</div>
             <div class="flex items-center gap-6 text-xs ml-auto sm:ml-0">
-                <a href="{{ url('/bulk-order') }}" class="hover:underline">BULK &amp; TRADE PRICING</a>
-                <a href="{{ url('/enquiry') }}" class="hover:underline">ENQUIRY / WHATSAPP</a>
-                <a href="{{ url('/dealer/register') }}" class="hover:underline">DEALER PORTAL →</a>
+                <a href="{{ route('bulk-order') }}" class="hover:underline">BULK &amp; TRADE PRICING</a>
+                <a href="{{ route('enquiry.page') }}" class="hover:underline">ENQUIRY / WHATSAPP</a>
+                <a href="{{ route('dealer.register') }}" class="hover:underline">DEALER PORTAL →</a>
             </div>
         </div>
     </div>
@@ -50,21 +50,21 @@
     <!-- Sticky Header -->
     <header class="bg-white border-b border-gray-200 sticky top-0 z-40">
         <div class="max-w-[1400px] mx-auto px-4 py-3 flex items-center gap-4">
-            <a href="{{ url('/') }}" class="flex-shrink-0">
+            <a href="{{ route('home') }}" class="flex-shrink-0">
                 <span class="text-2xl font-bold tracking-tight text-gray-900">Su<span class="text-primary">paras</span></span>
             </a>
 
             <!-- Delivery Pincode Indicator -->
-            <div class="hidden md:flex items-center gap-2 text-sm text-gray-600 border-l pl-4">
+            <a href="{{ route('checkout') }}" class="hidden md:flex items-center gap-2 text-sm text-gray-600 border-l pl-4 hover:text-gray-900">
                 <svg class="w-4 h-4 text-primary shrink-0" fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
                 </svg>
                 <span class="leading-tight">Deliver to<br><strong class="text-gray-900">Check Pincode</strong></span>
-            </div>
+            </a>
 
             <!-- Search Bar -->
             <div class="flex-1 max-w-2xl mx-2">
-                <form action="{{ url('/search') }}" method="GET" class="relative">
+                <form action="{{ route('search') }}" method="GET" class="relative">
                     <input
                         type="text"
                         name="q"
@@ -85,15 +85,14 @@
         <!-- Category Navigation -->
         <nav class="hidden md:block border-t border-gray-100 bg-white">
             <div class="max-w-[1400px] mx-auto px-4 flex items-center gap-6 py-2.5 text-sm overflow-x-auto">
-                <a href="{{ url('/categories/drawer-systems') }}" class="hover:text-primary whitespace-nowrap">Drawer Systems</a>
-                <a href="{{ url('/categories/telescopic-slides') }}" class="hover:text-primary whitespace-nowrap">Drawer Slides</a>
-                <a href="{{ url('/categories/hinges-lifters') }}" class="hover:text-primary whitespace-nowrap">Hinges &amp; Lifters</a>
-                <a href="{{ url('/categories/locks') }}" class="hover:text-primary whitespace-nowrap">Locks</a>
-                <a href="{{ url('/categories/kitchen-wardrobe') }}" class="hover:text-primary whitespace-nowrap">Kitchen &amp; Wardrobe</a>
-                <a href="{{ url('/categories/sliding-solutions') }}" class="hover:text-primary whitespace-nowrap">Sliding Solutions</a>
-                <a href="{{ url('/brands') }}" class="hover:text-primary whitespace-nowrap">Brands</a>
-                <a href="{{ url('/knowledge-hub') }}" class="hover:text-primary whitespace-nowrap">Knowledge Hub</a>
-                <a href="{{ url('/deals') }}" class="ml-auto text-primary font-medium whitespace-nowrap">Deals &amp; Bulk Tiers</a>
+                <a href="{{ route('categories.show', 'drawer-systems') }}" class="hover:text-primary whitespace-nowrap">Drawer Systems</a>
+                <a href="{{ route('categories.show', 'telescopic-slides') }}" class="hover:text-primary whitespace-nowrap">Drawer Slides</a>
+                <a href="{{ route('categories.show', 'hinges-lifters') }}" class="hover:text-primary whitespace-nowrap">Hinges &amp; Lifters</a>
+                <a href="{{ route('categories.show', 'locks') }}" class="hover:text-primary whitespace-nowrap">Locks</a>
+                <a href="{{ route('categories.show', 'kitchen-wardrobe') }}" class="hover:text-primary whitespace-nowrap">Kitchen &amp; Wardrobe</a>
+                <a href="{{ route('categories.show', 'sliding-solutions') }}" class="hover:text-primary whitespace-nowrap">Sliding Solutions</a>
+                <a href="{{ route('products.index') }}" class="hover:text-primary whitespace-nowrap">All Products</a>
+                <a href="{{ route('bulk-order') }}" class="ml-auto text-primary font-medium whitespace-nowrap">Deals &amp; Bulk Tiers</a>
             </div>
         </nav>
     </header>
@@ -114,18 +113,20 @@
             <div>
                 <h4 class="text-white font-medium mb-3">Shop</h4>
                 <ul class="space-y-2 text-sm">
-                    <li><a href="{{ url('/products') }}" class="hover:text-white">All Products</a></li>
-                    <li><a href="{{ url('/bulk-order') }}" class="hover:text-white">Bulk Order &amp; Upload</a></li>
-                    <li><a href="{{ url('/brands') }}" class="hover:text-white">All Brands</a></li>
-                    <li><a href="{{ url('/enquiry') }}" class="hover:text-white">Product &amp; Bulk Enquiry</a></li>
+                    <li><a href="{{ route('products.index') }}" class="hover:text-white">All Products</a></li>
+                    <li><a href="{{ route('bulk-order') }}" class="hover:text-white">Bulk Order &amp; Upload</a></li>
+                    <li><a href="{{ route('enquiry.page') }}" class="hover:text-white">Product &amp; Bulk Enquiry</a></li>
                 </ul>
             </div>
             <div>
                 <h4 class="text-white font-medium mb-3">Account &amp; Dealer</h4>
                 <ul class="space-y-2 text-sm">
-                    <li><a href="{{ url('/login') }}" class="hover:text-white">Customer Login</a></li>
-                    <li><a href="{{ url('/dealer/register') }}" class="hover:text-white">Dealer Registration</a></li>
-                    <li><a href="{{ url('/knowledge-hub') }}" class="hover:text-white">Knowledge Hub</a></li>
+                    @auth
+                        <li><a href="{{ route('account.status') }}" class="hover:text-white">Account &amp; Order Status</a></li>
+                    @else
+                        <li><a href="{{ url('/login') }}" class="hover:text-white">Customer Login</a></li>
+                    @endauth
+                    <li><a href="{{ route('dealer.register') }}" class="hover:text-white">Dealer Registration</a></li>
                 </ul>
             </div>
             <div>
