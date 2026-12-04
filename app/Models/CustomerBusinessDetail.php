@@ -36,6 +36,11 @@ class CustomerBusinessDetail extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function business(): BelongsTo
+    {
+        return $this->belongsTo(Business::class);
+    }
+
     public function isApprovedDealer(): bool
     {
         return $this->approval_status === 'approved';

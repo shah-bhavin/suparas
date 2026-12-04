@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Product;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -33,7 +34,19 @@ class ProductVariant extends Model
         'moq' => 'integer',
         'weight_grams' => 'decimal:2',
         'is_active' => 'boolean',
+        'image_path' => 'array',
     ];
+
+    protected static function booted(): void
+    {
+        static::creating(function ($variant) {
+
+            $variant->business_id = Product::where(
+                'id',
+                $variant->product_id
+            )->value('business_id');
+        });
+    }
 
     public function product(): BelongsTo
     {

@@ -18,7 +18,20 @@ class DeliveryZonesTable
                 TextColumn::make('name')->searchable()->sortable(),
                 TextColumn::make('delivery_charge')->label('Charge')->money('INR')->sortable(),
                 TextColumn::make('min_order_amount')->label('Min Order')->money('INR')->sortable(),
-                TextColumn::make('pincodes_count')->counts('pincodes')->label('Pincodes'),
+                // TextColumn::make('pincodes_count')->counts('pincodes')->label('Pincodes Count')->badge()->color('success'),
+                // TextColumn::make('pincodes.pincode')
+                //     ->label('Pincodes')
+                //     ->badge()
+                //     ->separator(','),
+                TextColumn::make('pincodes')
+                    ->label('Serviceable Pincodes')
+                    ->state(
+                        fn($record) => $record->pincodes
+                            ->pluck('pincode')
+                            ->implode(', ')
+                    )
+                    ->badge()
+                    ->separator(','),
                 TextColumn::make('estimated_delivery_text')->label('Delivery Note'),
                 IconColumn::make('is_active')->boolean()->label('Active'),
             ])

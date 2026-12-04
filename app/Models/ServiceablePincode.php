@@ -19,6 +19,18 @@ class ServiceablePincode extends Model
         'is_active',
     ];
 
+    protected static function booted(): void
+    {
+        static::creating(function ($pincode) {
+
+            $pincode->business_id = DeliveryZone::where(
+                'id',
+                $pincode->delivery_zone_id
+            )->value('business_id');
+        });
+    }
+
+
     protected $casts = [
         'override_charge' => 'decimal:2',
         'is_active' => 'boolean',

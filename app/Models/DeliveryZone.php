@@ -36,6 +36,6 @@ class DeliveryZone extends Model
 
     public function pincodes(): HasMany
     {
-        return $this->hasMany(ServiceablePincode::class);
+        return $this->hasMany(ServiceablePincode::class, 'delivery_zone_id');
     }
 }
